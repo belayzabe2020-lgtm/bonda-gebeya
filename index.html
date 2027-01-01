@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>ቦንዳ ገበያ</title>
 <meta name="claude:search" content="Bonda Gebeya (ቦንዳ ገበያ) is an Amharic mobile marketplace prototype for buying and selling clothes, shoes and bags in Ethiopia. Browse listings by category and area, register with phone and password, top up a wallet and post items for admin approval. Clean white fashion-store look, like a classifieds app.">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;800&display=swap" rel="stylesheet">
@@ -351,6 +357,7 @@ const hideSp=()=>{const e=$('#sp');if(e){e.classList.add('hide');setTimeout(()=>
 const booted=Promise.race([DB.open().then(()=>DB.all()),new Promise(r=>setTimeout(()=>r({}),2500))]).then(m=>{S.posts.forEach(p=>{const x=m['p'+p.id];if(x)Object.assign(p,x);else if(p.photo||p.photo2||p.th)DB.put('p'+p.id,{photo:p.photo,photo2:p.photo2,th:p.th})});S.shops.forEach(h=>{const x=m['s'+h.id];if(x)Object.assign(h,x);else if(h.photo)DB.put('s'+h.id,{photo:h.photo})});save();render()});
 Promise.all([booted,(document.fonts&&document.fonts.ready)||0,new Promise(r=>setTimeout(r,1400))]).then(hideSp,hideSp);
 render();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
